@@ -44,9 +44,9 @@ Om du har en annan version av Ruby än 2.5.3 måste du ändra i några filer fö
 * Ändra i `Gemfile` `ruby '2.5.3'` till din version av ruby.
 * Ändra i `.circleci/config.yml`till din version av ruby.
 
-## Många plugin som används är utdaterade
+## Många plugins använder gamla versioner
 
-Därför måste man explicit specificera att man ska installera de äldre versionerna då vissa nya versioner har ändrat om saker som gör att det inte längre fungerar på det gamla sättet. Allt som behövs ändras i `Gemfile` är att specificera vilka versioner du vill använda.
+Därför måste man explicit specificera att man ska installera de äldre versionerna då några få nya versioner har ändrat om saker som gör att det inte längre fungerar på det gamla sättet. Allt som behövs ändras i `Gemfile` är att specificera vilka versioner du vill använda.
 Det jag har ändrat för att få det att fungera med Ruby 2.6.6 är:
 * `gem 'pg', '~> 1.2.3'` 
 * `gem 'sass-rails', '~> 5.0.7'`
