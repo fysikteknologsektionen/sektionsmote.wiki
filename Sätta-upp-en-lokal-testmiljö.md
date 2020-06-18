@@ -80,7 +80,7 @@ I mappen `spec/factories` finns det massa olika mallar för databasstrukturen. I
 ## Lägg till en fil
 Så av någon anledning kommer det behövas en fil `app/assets/images/favicon/manifest.json`. Denna kan vara helt tom och spelar ingen roll för webbsidans funktionalitet men den måste existera annars startar inte sidan. Gör bara en tom fil och placera den där.
 
-# Ändringar för lokal testmiljö
+# Ändringar för lokal testmiljö (Alla versioner av Ruby)
 Nedan är de ändringar som krävs för att kunna köra webbsidan lokalt istället för på prod.
 
 ## Lägg till lokal databas
