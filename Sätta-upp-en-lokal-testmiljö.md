@@ -120,7 +120,7 @@ Steg 1-3 visar vad du ska göra, steg 4 görs redan.
 Testa sedan att skapa ett konto, mailcatcher borde fånga upp bekräftelsemailet.
 
 ### Testa att skicka ett "riktigt" mail
-Kopiera koden längst ner från filen `config/environments/production.db` till `config/environments/development.db` (från rad 97 till 115) och byt ut `ENV['APPLICATION_URL]` mot `localhost:3000` samt `ENV['FTEK_USERNAME']` och `ENV['FTEK_PASSWORD']` mot den email du vill skicka från och dess lösenord. **För att detta ska fungera måste "Allow less secure apps" vara påslaget i googlekontots inställningar**. Var försiktig med hanteringen av lösenord här.
+Kopiera koden längst ner från filen `config/environments/production.db` till `config/environments/development.db` (kopiera rad 97 till 115 och ersätt raderna 68 till 72) och byt ut `ENV['APPLICATION_URL]` mot `localhost:3000` samt `ENV['FTEK_USERNAME']` och `ENV['FTEK_PASSWORD']` mot den email du vill skicka från och dess lösenord. **För att detta ska fungera måste "Allow less secure apps" vara påslaget i googlekontots inställningar**. Var försiktig med hanteringen av lösenord här.
 
 # Allt borde fungera!
 Nu borde allting fungera, vissa saker kanske ser lite annorlunda ut beroende på vilken version av Ruby du använder eller vilket operativsystem du kör.
