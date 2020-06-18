@@ -20,7 +20,7 @@ Troligvis har du redan git men annars måste det installeras då ett gem som är
 
 ## Installera Rails
 
-Kör `gem install rails -v 5.2`. Detta installerar den version av rails som används i prod. I allmänhet kommer installationen försöka hålla sig till att vara så lik prod som möjligt bortsett från några fall som listas längre ner.
+Kör `gem install rails -v 5.2`. Detta installerar den version av rails som används i prod.
 
 ## Installera Bundler 
 
