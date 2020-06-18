@@ -8,23 +8,22 @@ Om du använder en annan version av Ruby än 2.5.3 (som är nuvarande versionen 
 När du sätter upp PostgreSQL se till att 
 **SPARA LÖSENORDET DU ANGER**. Du kommer behöva det senare.
 
-
-Om du jobbar på windows se till att Ruby, PostgreSQL samt Node ligger på PATH. Annars kommer vissa kommandon inte fungera.
-
-
 ## Se till att ha git installerat
 [Git](https://help.github.com/en/github/getting-started-with-github/set-up-git) 
 
 Troligvis har du redan git men annars måste det installeras då ett gem som är specificerat i `Gemfile` klonar ett GitHub repo. 
 
 
-## Installera Rails
+Om du jobbar på windows se till att Ruby, PostgreSQL samt Node ligger på PATH. Annars kommer vissa kommandon inte fungera.
+## Varför inte Ruby 2.5.3?
+Anledningen till att jag använde Ruby 2.6.6 är mest för att 2.5.3 som körs i Prod inte har kunnat installera rails vilket gör det svårt att jobba med. Om du lyckas installera Ruby 2.5.3 och sedan köra `gem install rails -v 5.2` utan problem kan nog många av stegen skippas, i teorin borde det räcka att köra setupfilen efter att ha gjort ändringarna som nämns i den sektionen. Har själv inte kunnat testa detta men troligen skulle det fungera utan de mesta av ändringarna som krävs p.g.a. nyare versioner av alla gems.
+
+
+## Installera Rails och bundler
 
 Kör `gem install rails -v 5.2`. Detta installerar den version av rails som används i prod.
 
-## Installera Bundler 
-
-`gem install bundler --conservative`
+Kör sedan `gem install bundler --conservative`.
 
 
 ## Klona repot
@@ -32,15 +31,13 @@ Kör `gem install rails -v 5.2`. Detta installerar den version av rails som anv�
 Använd godtyckligt sätt för att klona repot
 `https://github.com/Fysikteknologsektionen/sektionsmote` till någon lättåtkomlig plats.
 
-## Om du har Ruby version >=2.6.X
+Från och med nu så vill du jobba i mappen som du klonade.
+
+# Om du använder Ruby 2.6 eller senare
 *Kontrollera din version med `ruby -v`*
+Här kommer några ändringar jag har behövt göra för att göra allting kompatibelt med Ruby 2.6.6. Det är möjligt att vissa av dessa ändringar behövs även för 2.5.3 och att vissa skulle kunna skippas men för stunden så funkar detta.
 
-Ta bort filen `Gemfile.lock`
-och ändra i filen `Gemfile` raden `gem 'pg'` till `gem 'pg', '~> 1.2.3'` detta då du annars kommer installera en version av `pg` som inte stödjs av Ruby 2.6.x eller högre. (`pg` är det gem som jobbar med PostgreSQL databasen, viktigt att det fungerar)
-
-Kör sedan `bundle install` för att installera alla gems och generera en ny `Gemfile.lock`.
-
-## Kontrollera att det står angivet rätt version av Ruby
+## Se till att det står angivet rätt version av Ruby i filer
 Om du har en annan version av Ruby än 2.5.3 måste du ändra i några filer för att kunna köra servern.
 * Ändra i `.ruby-version` så det står rätt version, bara nummren.
 * Ändra i `Gemfile` `ruby '2.5.3'` till din version av ruby.
@@ -50,26 +47,13 @@ Om du har en annan version av Ruby än 2.5.3 måste du ändra i några filer fö
 
 Därför måste man explicit specificera att man ska installera de äldre versionerna då några få nya versioner har ändrat om saker som gör att det inte längre fungerar på det gamla sättet. Allt som behövs ändras i `Gemfile` är att specificera vilka versioner du vill använda.
 Det jag har ändrat för att få det att fungera med Ruby 2.6.6 är:
-* `gem 'pg', '~> 1.2.3'` 
+* `gem 'pg', '~> 1.2.3'` detta då du annars kommer installera en version av `pg` som inte stödjs av Ruby 2.6.x eller högre. (`pg` är det gem som jobbar med PostgreSQL databasen, viktigt att det fungerar)
 * `gem 'sass-rails', '~> 5.0.7'`
 
 En bra gem att ha för viss databasrelaterad-debugging kan vara
 * `gem 'tzinfo-data'`
 
-Om du gör någon ändring i `Gemfile` glöm inte att ta bort `Gemfile.lock` och köra `bundle install` för att installera alla gems och generera en ny `Gemfile.lock`.
-
-## Lägg till lokal databas
-Det finns en fil `config/database.yml` i den, under default, ändra så den får detta utseende:
-```yml
-    default: &default
-        adapter: postgresql
-        encoding: unicode
-        host: localhost #Om databasen är lokalt hostad
-        username: [USERNAME]
-        password: [PASSWORD]
-        pool: 5
-```
-Användarnamnet och lösenordet är de till din databas. Använder du din lokala installation av PostgreSQL borde användarnamnet vara `postgres` och lösenordet det du angav vid installationen.
+Ta sedan bort filen `Gemfile.lock` och kör sedan `bundle install` för att installera alla gems och generera en ny `Gemfile.lock`.
 
 ## Lägg till {} runt saker
 
@@ -95,6 +79,22 @@ I mappen `spec/factories` finns det massa olika mallar för databasstrukturen. I
 
 ## Lägg till en fil
 Så av någon anledning kommer det behövas en fil `app/assets/images/favicon/manifest.json`. Denna kan vara helt tom och spelar ingen roll för webbsidans funktionalitet men den måste existera annars startar inte sidan. Gör bara en tom fil och placera den där.
+
+# Ändringar för lokal testmiljö
+Nedan är de ändringar som krävs för att kunna köra webbsidan lokalt istället för på prod.
+
+## Lägg till lokal databas
+Det finns en fil `config/database.yml` i den, under default, ändra så den får detta utseende:
+```yml
+    default: &default
+        adapter: postgresql
+        encoding: unicode
+        host: localhost #Om databasen är lokalt hostad
+        username: [USERNAME]
+        password: [PASSWORD]
+        pool: 5
+```
+Användarnamnet och lösenordet är de till din databas. Använder du din lokala installation av PostgreSQL borde användarnamnet vara `postgres` och lösenordet det du angav vid installationen.
 
 ## Ändra testmailaddresser
 Eftersom testerna förmodligen gjordes innan begränsningen till chalmersmailer infördes måste det ändras.
@@ -132,4 +132,4 @@ Nu borde allting fungera, vissa saker kanske ser lite annorlunda ut beroende på
 Eftersom man förmodligen någon gång under sin setup tar bort filen `Gemfile.lock` som låser versionen av alla gems till den som är i prod kommer din lokala installtion förmodligen använda sig av nyare gems än de som används i prod. Detta är nog varför man måste göra dessa lite olika småändringarna på olika ställen för att få servern att fungera.
 
 # WIP
-Jag ska skriva upp hur man kan göra för att installera samma version av alla gems som används, går ganska lätt att bara tvinga alla gems att vara en version i `Gemfile` men går nog att göra det på ett lite lättare sätt.
+Jag ska se om man kan installera samma version av alla gems som används på ett bra sätt, går ganska lätt att bara tvinga alla gems att vara en version i `Gemfile` men går nog att göra det på ett lite lättare sätt.
