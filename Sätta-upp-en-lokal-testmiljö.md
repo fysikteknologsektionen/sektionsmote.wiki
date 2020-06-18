@@ -38,6 +38,8 @@ Använd godtyckligt sätt för att klona repot
 Ta bort filen `Gemfile.lock`
 och ändra i filen `Gemfile` raden `gem 'pg'` till `gem 'pg', '~> 1.2.3'` detta då du annars kommer installera en version av `pg` som inte stödjs av Ruby 2.6.x eller högre. (`pg` är det gem som jobbar med PostgreSQL databasen, viktigt att det fungerar)
 
+Kör sedan `bundle install` för att installera alla gems och generera en ny `Gemfile.lock`.
+
 ## Kontrollera att det står angivet rätt version av Ruby
 Om du har en annan version av Ruby än 2.5.3 måste du ändra i några filer för att kunna köra servern.
 * Ändra i `.ruby-version` så det står rätt version, bara nummren.
@@ -54,6 +56,7 @@ Det jag har ändrat för att få det att fungera med Ruby 2.6.6 är:
 En bra gem att ha för viss databasrelaterad-debugging kan vara
 * `gem 'tzinfo-data'`
 
+Om du gör någon ändring i `Gemfile` glöm inte att ta bort `Gemfile.lock` och köra `bundle install` för att installera alla gems och generera en ny `Gemfile.lock`.
 
 ## Lägg till lokal databas
 Det finns en fil `config/database.yml` i den, under default, ändra så den får detta utseende:
