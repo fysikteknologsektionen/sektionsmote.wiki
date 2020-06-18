@@ -124,3 +124,9 @@ Kopiera koden längst ner från filen `config/environments/production.db` till `
 
 # Allt borde fungera!
 Nu borde allting fungera, vissa saker kanske ser lite annorlunda ut beroende på vilken version av Ruby du använder eller vilket operativsystem du kör.
+
+# Värt att notera
+Eftersom man förmodligen någon gång under sin setup tar bort filen `Gemfile.lock` som låser versionen av alla gems till den som är i prod kommer din lokala installtion förmodligen använda sig av nyare gems än de som används i prod. Detta är nog varför man måste göra dessa lite olika småändringarna på olika ställen för att få servern att fungera.
+
+# WIP
+Jag ska skriva upp hur man kan göra för att installera samma version av alla gems som används, går ganska lätt att bara tvinga alla gems att vara en version i `Gemfile` men går nog att göra det på ett lite lättare sätt.
